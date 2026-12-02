@@ -1,0 +1,25 @@
+{
+  "note": "Từ thu8, mở khóa toàn bộ backbone (freeze=0), tăng real=4 để cân bằng ảnh thật và tăng iterations=1200 để model học kỹ các đặc trưng ảnh thật ở 640px.",
+  "real": 4,
+  "synth": {"count": 200, "fog": 0},
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.4,
+    "translate": 0.1,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.3,
+    "mosaic": 0.8,
+    "mixup": 0.1
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "fda",
+    "paste_car": 4,
+    "paste_person": 2
+  },
+  "iterations": 1200,
+  "imgsz": 640,
+  "freeze": 0
+}
