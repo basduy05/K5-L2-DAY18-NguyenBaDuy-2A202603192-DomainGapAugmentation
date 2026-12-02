@@ -1,0 +1,95 @@
+{
+  "name": "thu11",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Từ thu9, thử đổi style offline sang hist (histogram matching), tăng real=5, paste_car=5, paste_person=3 và tăng tối đa iterations=1600 ở imgsz=640, freeze=0.",
+    "real": 5,
+    "synth": {
+      "count": 200,
+      "fog": 0
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "scale": 0.4,
+      "translate": 0.1,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.3,
+      "mosaic": 0.8,
+      "mixup": 0.1
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "synth",
+      "style": "hist",
+      "paste_car": 5,
+      "paste_person": 3
+    },
+    "iterations": 1600,
+    "imgsz": 640,
+    "freeze": 0
+  },
+  "train_images": {
+    "real": 150,
+    "synth": 200,
+    "augmented": 200
+  },
+  "device": "0",
+  "train_seconds": 317,
+  "labels": "86cddc2ba54f",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 22,
+        "tp": 11,
+        "fp": 9,
+        "ap50": 46.3,
+        "recall": 50.0,
+        "precision": 55.0
+      },
+      "car": {
+        "support": 109,
+        "tp": 67,
+        "fp": 16,
+        "ap50": 69.7,
+        "recall": 61.5,
+        "precision": 80.7
+      },
+      "all": {
+        "support": 131,
+        "tp": 78,
+        "fp": 25,
+        "ap50": 58.0,
+        "recall": 59.5,
+        "precision": 75.7
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 1,
+        "ap50": 96.0,
+        "recall": 96.2,
+        "precision": 96.2
+      },
+      "car": {
+        "support": 22,
+        "tp": 21,
+        "fp": 0,
+        "ap50": 99.8,
+        "recall": 95.5,
+        "precision": 100.0
+      },
+      "all": {
+        "support": 48,
+        "tp": 46,
+        "fp": 1,
+        "ap50": 97.9,
+        "recall": 95.8,
+        "precision": 97.9
+      }
+    }
+  }
+}

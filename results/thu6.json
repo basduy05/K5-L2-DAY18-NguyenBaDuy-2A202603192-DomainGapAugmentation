@@ -1,0 +1,95 @@
+{
+  "name": "thu6",
+  "protocol": 2,
+  "seed": 0,
+  "config": {
+    "note": "Thử augmentation nâng cao offline trên ảnh synth: dùng FDA mượn phổ màu từ real_train và dán thêm car/person cỡ nhỏ-vừa để giảm domain gap.",
+    "real": 1,
+    "synth": {
+      "count": 100,
+      "night": 0,
+      "rain": 0,
+      "fog": 0
+    },
+    "augment": {
+      "fliplr": 0.5,
+      "scale": 0.4,
+      "translate": 0.1,
+      "hsv_h": 0.015,
+      "hsv_s": 0.4,
+      "hsv_v": 0.3
+    },
+    "offline": {
+      "copies": 1,
+      "apply_to": "synth",
+      "style": "fda",
+      "paste_car": 4,
+      "paste_person": 2
+    },
+    "iterations": 400,
+    "imgsz": 480,
+    "freeze": 10
+  },
+  "train_images": {
+    "real": 30,
+    "synth": 100,
+    "augmented": 100
+  },
+  "device": "0",
+  "train_seconds": 76,
+  "labels": "86cddc2ba54f",
+  "metrics": {
+    "test_real": {
+      "person": {
+        "support": 22,
+        "tp": 9,
+        "fp": 9,
+        "ap50": 33.5,
+        "recall": 40.9,
+        "precision": 50.0
+      },
+      "car": {
+        "support": 109,
+        "tp": 59,
+        "fp": 17,
+        "ap50": 64.8,
+        "recall": 54.1,
+        "precision": 77.6
+      },
+      "all": {
+        "support": 131,
+        "tp": 68,
+        "fp": 26,
+        "ap50": 49.1,
+        "recall": 51.9,
+        "precision": 72.3
+      }
+    },
+    "test_synth": {
+      "person": {
+        "support": 26,
+        "tp": 25,
+        "fp": 2,
+        "ap50": 99.6,
+        "recall": 96.2,
+        "precision": 92.6
+      },
+      "car": {
+        "support": 22,
+        "tp": 22,
+        "fp": 2,
+        "ap50": 100.0,
+        "recall": 100.0,
+        "precision": 91.7
+      },
+      "all": {
+        "support": 48,
+        "tp": 47,
+        "fp": 4,
+        "ap50": 99.8,
+        "recall": 97.9,
+        "precision": 92.2
+      }
+    }
+  }
+}
