@@ -1,0 +1,17 @@
+{
+  "note": "Từ thu3, chỉ bật augmentation đơn giản (lật ngang, dịch, thu phóng và biến đổi HSV) để tăng đa dạng góc nhìn và ánh sáng mà không ghép ảnh.",
+  "real": 1,
+  "synth": {"count": 100, "night": 0, "rain": 0, "fog": 0},
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.4,
+    "translate": 0.1,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.3
+  },
+  "offline": {},
+  "iterations": 400,
+  "imgsz": 480,
+  "freeze": 10
+}
