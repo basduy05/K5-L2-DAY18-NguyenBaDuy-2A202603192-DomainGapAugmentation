@@ -1,0 +1,25 @@
+{
+  "note": "Từ thu9, thử đổi style offline sang hist (histogram matching), tăng real=5, paste_car=5, paste_person=3 và tăng tối đa iterations=1600 ở imgsz=640, freeze=0.",
+  "real": 5,
+  "synth": {"count": 200, "fog": 0},
+  "augment": {
+    "fliplr": 0.5,
+    "scale": 0.4,
+    "translate": 0.1,
+    "hsv_h": 0.015,
+    "hsv_s": 0.4,
+    "hsv_v": 0.3,
+    "mosaic": 0.8,
+    "mixup": 0.1
+  },
+  "offline": {
+    "copies": 1,
+    "apply_to": "synth",
+    "style": "hist",
+    "paste_car": 5,
+    "paste_person": 3
+  },
+  "iterations": 1600,
+  "imgsz": 640,
+  "freeze": 0
+}
